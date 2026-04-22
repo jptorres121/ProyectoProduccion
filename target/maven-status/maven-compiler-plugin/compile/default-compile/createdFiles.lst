@@ -1,0 +1,13 @@
+app\controllers\AdminController.class
+app\models\Obra.class
+app\controllers\UsuarioController.class
+app\Main.class
+app\controllers\AdminController$1.class
+app\models\Usuario.class
+app\database\BaseDatosReal.class
+app\controllers\LoginController.class
+module-info.class
+app\database\ConexionDB.class
+app\database\ConexionDB$TipoBD.class
+app\database\BaseDatosSimulada.class
+app\models\Compra.class

@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="app.controllers.AdminController"
+            prefWidth="960" prefHeight="640"
+            style="-fx-background-color:#0f0f1a;">
+
+    <!-- ══ TOP BAR ══════════════════════════════════ -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="14"
+              style="-fx-background-color:#1a1a2e; -fx-padding:13 22;">
+            <Label text="📚  Panel Administrador – Mendoza"
+                   style="-fx-font-size:16; -fx-font-weight:bold; -fx-text-fill:#c9a84c;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="⬅  Salir" onAction="#cerrarSesion"
+                    style="-fx-background-color:#8b0000; -fx-text-fill:white;
+                           -fx-font-weight:bold; -fx-cursor:hand; -fx-padding:7 16;"/>
+        </HBox>
+    </top>
+
+    <!-- ══ BODY: sidebar izquierdo + contenido ══ -->
+    <center>
+        <HBox style="-fx-background-color:#0f0f1a;">
+
+            <!-- ── SIDEBAR NAV ── -->
+            <VBox spacing="0" alignment="TOP_CENTER"
+                  style="-fx-background-color:#13132a; -fx-border-color:#2a2a4a;
+                         -fx-border-width:0 1 0 0; -fx-min-width:160; -fx-max-width:160;">
+
+                <!-- Avatar -->
+                <VBox alignment="CENTER" spacing="6"
+                      style="-fx-padding:24 0 20 0; -fx-border-color:#2a2a4a; -fx-border-width:0 0 1 0;">
+                    <Label text="👤"
+                           style="-fx-font-size:40; -fx-background-color:#1e1e38;
+                                  -fx-border-color:#c9a84c; -fx-border-radius:50;
+                                  -fx-background-radius:50; -fx-padding:10 14;"/>
+                    <Label text="Admin"
+                           style="-fx-text-fill:#888; -fx-font-size:12;"/>
+                </VBox>
+
+                <!-- Botones de navegación -->
+                <VBox spacing="4" style="-fx-padding:16 10;">
+                    <Button fx:id="btnNavUsuarios" text="👥  Usuarios" maxWidth="Infinity"
+                            onAction="#mostrarUsuarios"
+                            style="-fx-background-color:#c9a84c; -fx-text-fill:#111;
+                                   -fx-font-weight:bold; -fx-cursor:hand;
+                                   -fx-border-radius:6; -fx-background-radius:6; -fx-padding:9;"/>
+                    <Button fx:id="btnNavObras" text="📖  Obras" maxWidth="Infinity"
+                            onAction="#mostrarObras"
+                            style="-fx-background-color:#1e1e38; -fx-text-fill:#aaa;
+                                   -fx-cursor:hand; -fx-border-radius:6;
+                                   -fx-background-radius:6; -fx-padding:9;"/>
+                    <Button fx:id="btnNavCompras" text="🛒  Compras" maxWidth="Infinity"
+                            onAction="#mostrarCompras"
+                            style="-fx-background-color:#1e1e38; -fx-text-fill:#aaa;
+                                   -fx-cursor:hand; -fx-border-radius:6;
+                                   -fx-background-radius:6; -fx-padding:9;"/>
+                    <Button fx:id="btnNavBD" text="🗄  Base de Datos" maxWidth="Infinity"
+                            onAction="#mostrarBaseDatos"
+                            style="-fx-background-color:#1e1e38; -fx-text-fill:#aaa;
+                                   -fx-cursor:hand; -fx-border-radius:6;
+                                   -fx-background-radius:6; -fx-padding:9;"/>
+                </VBox>
+            </VBox>
+
+            <!-- ── CONTENIDO PRINCIPAL ── -->
+            <StackPane HBox.hgrow="ALWAYS" style="-fx-background-color:#0f0f1a;">
+
+                <!-- ═══ PANEL USUARIOS ═══ -->
+                <HBox fx:id="panelUsuarios" spacing="18"
+                      style="-fx-padding:20; -fx-background-color:#0f0f1a;">
+
+                    <!-- Lista de usuarios -->
+                    <VBox spacing="10" style="-fx-min-width:300; -fx-max-width:300;">
+                        <Label text="Usuarios"
+                               style="-fx-text-fill:#c9a84c; -fx-font-size:15; -fx-font-weight:bold;"/>
+                        <ListView fx:id="listaUsuariosView" VBox.vgrow="ALWAYS"
+                                  style="-fx-background-color:#161625; -fx-border-color:#2a2a4a;
+                                         -fx-border-radius:8; -fx-background-radius:8;
+                                         -fx-pref-height:480;"/>
+                    </VBox>
+
+                    <!-- Detalle del usuario seleccionado -->
+                    <VBox fx:id="cardUsuario" spacing="14" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color:#1a1a2e; -fx-padding:24;
+                                 -fx-border-color:#2a2a4a; -fx-border-radius:12;
+                                 -fx-background-radius:12;">
+
+                        <HBox spacing="16" alignment="CENTER_LEFT">
+                            <Label text="👤"
+                                   style="-fx-font-size:38; -fx-background-color:#1e1e38;
+                                          -fx-border-color:#2a2a4a; -fx-border-radius:50;
+                                          -fx-background-radius:50; -fx-padding:8 12;"/>
+                            <VBox spacing="3">
+                                <Label fx:id="lblUsuNombre" text="–"
+                                       style="-fx-text-fill:white; -fx-font-size:15; -fx-font-weight:bold;"/>
+                                <Label fx:id="lblUsuEmail" text="–"
+                                       style="-fx-text-fill:#888; -fx-font-size:12;"/>
+                                <Label fx:id="lblUsuEstado" text="–"
+                                       style="-fx-text-fill:#4caf82; -fx-font-size:11; -fx-font-weight:bold;"/>
+                            </VBox>
+                        </HBox>
+
+                        <Separator style="-fx-background-color:#2a2a4a;"/>
+
+                        <Label text="Libros asociados:"
+                               style="-fx-text-fill:#aaa; -fx-font-size:12;"/>
+                        <Label fx:id="lblUsuLibros" text="–"
+                               style="-fx-text-fill:#c9a84c; -fx-font-size:12;
+                                      -fx-wrap-text:true;" wrapText="true"/>
+
+                        <Region VBox.vgrow="ALWAYS"/>
+
+                        <HBox spacing="10">
+                            <Button text="🗑 Borrar" onAction="#borrarUsuario"
+                                    style="-fx-background-color:#8b0000; -fx-text-fill:white;
+                                           -fx-font-weight:bold; -fx-cursor:hand; -fx-padding:8 18;"/>
+                            <Button text="🔒 Inhabilitar / Habilitar" onAction="#inhabilitarUsuario"
+                                    style="-fx-background-color:#2a3550; -fx-text-fill:white;
+                                           -fx-cursor:hand; -fx-padding:8 18;"/>
+                        </HBox>
+                    </VBox>
+                </HBox>
+
+                <!-- ═══ PANEL OBRAS ═══ -->
+                <HBox fx:id="panelObras" spacing="18" visible="false" managed="false"
+                      style="-fx-padding:20; -fx-background-color:#0f0f1a;">
+
+                    <!-- Acciones izquierda -->
+                    <VBox spacing="12" style="-fx-min-width:170; -fx-max-width:170;">
+                        <Label text="Obras"
+                               style="-fx-text-fill:#c9a84c; -fx-font-size:15; -fx-font-weight:bold;"/>
+                        <VBox spacing="8"
+                              style="-fx-background-color:#1a1a2e; -fx-padding:16;
+                                     -fx-border-color:#2a2a4a; -fx-border-radius:10;
+                                     -fx-background-radius:10;">
+                            <Label text="Título:"   style="-fx-text-fill:#aaa; -fx-font-size:11;"/>
+                            <TextField fx:id="txtTitulo" promptText="Título"
+                                       style="-fx-background-color:#0f0f1a; -fx-text-fill:white;
+                                              -fx-prompt-text-fill:#444; -fx-border-color:#2a2a4a;"/>
+                            <Label text="Autor:"    style="-fx-text-fill:#aaa; -fx-font-size:11;"/>
+                            <TextField fx:id="txtAutor"  promptText="Autor"
+                                       style="-fx-background-color:#0f0f1a; -fx-text-fill:white;
+                                              -fx-prompt-text-fill:#444; -fx-border-color:#2a2a4a;"/>
+                            <Label text="Precio:"   style="-fx-text-fill:#aaa; -fx-font-size:11;"/>
+                            <TextField fx:id="txtPrecio" promptText="Ej: 45000"
+                                       style="-fx-background-color:#0f0f1a; -fx-text-fill:white;
+                                              -fx-prompt-text-fill:#444; -fx-border-color:#2a2a4a;"/>
+                            <Label text="Stock:"    style="-fx-text-fill:#aaa; -fx-font-size:11;"/>
+                            <TextField fx:id="txtStock"  promptText="Ej: 10"
+                                       style="-fx-background-color:#0f0f1a; -fx-text-fill:white;
+                                              -fx-prompt-text-fill:#444; -fx-border-color:#2a2a4a;"/>
+                        </VBox>
+                        <Button text="➕ Agregar Obra" maxWidth="Infinity"
+                                onAction="#agregarObra"
+                                style="-fx-background-color:#c9a84c; -fx-text-fill:#111;
+                                       -fx-font-weight:bold; -fx-cursor:hand; -fx-padding:9;"/>
+                        <Button text="✏ Actualizar Obra" maxWidth="Infinity"
+                                onAction="#actualizarObra"
+                                style="-fx-background-color:#2a6496; -fx-text-fill:white;
+                                       -fx-font-weight:bold; -fx-cursor:hand; -fx-padding:9;"/>
+                    </VBox>
+
+                    <!-- Lista de cards de obras -->
+                    <ScrollPane HBox.hgrow="ALWAYS" fitToWidth="true"
+                                style="-fx-background-color:transparent; -fx-background:transparent;">
+                        <VBox fx:id="listaObrasCards" spacing="10"
+                              style="-fx-padding:4 4 4 0;"/>
+                    </ScrollPane>
+                </HBox>
+
+                <!-- ═══ PANEL COMPRAS ═══ -->
+                <HBox fx:id="panelCompras" spacing="18" visible="false" managed="false"
+                      style="-fx-padding:20; -fx-background-color:#0f0f1a;">
+
+                    <!-- Izquierda: avatar + filtros -->
+                    <VBox spacing="14" style="-fx-min-width:160; -fx-max-width:160;">
+                        <VBox alignment="CENTER" spacing="6"
+                              style="-fx-background-color:#1a1a2e; -fx-padding:16;
+                                     -fx-border-color:#2a2a4a; -fx-border-radius:10;
+                                     -fx-background-radius:10;">
+                            <Label text="👤"
+                                   style="-fx-font-size:32; -fx-background-color:#1e1e38;
+                                          -fx-border-color:#2a2a4a; -fx-border-radius:50;
+                                          -fx-background-radius:50; -fx-padding:6 10;"/>
+                            <Label text="Compras"
+                                   style="-fx-text-fill:#c9a84c; -fx-font-weight:bold;"/>
+                        </VBox>
+                        <Button text="📈 Mayor Vendido" maxWidth="Infinity"
+                                onAction="#filtrarMayorVendido"
+                                style="-fx-background-color:#c9a84c; -fx-text-fill:#111;
+                                       -fx-font-weight:bold; -fx-cursor:hand; -fx-padding:9;"/>
+                        <Button text="📦 Mayor Stock" maxWidth="Infinity"
+                                onAction="#filtrarMayorStock"
+                                style="-fx-background-color:#2a6496; -fx-text-fill:white;
+                                       -fx-font-weight:bold; -fx-cursor:hand; -fx-padding:9;"/>
+                        <Separator style="-fx-background-color:#2a2a4a;"/>
+                        <Label fx:id="lblMayorVendido" text="–"
+                               style="-fx-text-fill:#c9a84c; -fx-font-size:11;
+                                      -fx-wrap-text:true;" wrapText="true"/>
+                        <Label fx:id="lblMayorStock" text="–"
+                               style="-fx-text-fill:#4caf82; -fx-font-size:11;
+                                      -fx-wrap-text:true;" wrapText="true"/>
+                    </VBox>
+
+                    <!-- Derecha: historial tabla + lista top obras -->
+                    <VBox spacing="12" HBox.hgrow="ALWAYS">
+                        <Label text="Historial de Compras"
+                               style="-fx-text-fill:#c9a84c; -fx-font-size:15; -fx-font-weight:bold;"/>
+                        <TableView fx:id="tablaCompras" VBox.vgrow="ALWAYS"
+                                   style="-fx-background-color:#161625;">
+                            <columns>
+                                <TableColumn fx:id="colCompId"      text="ID"      prefWidth="45"/>
+                                <TableColumn fx:id="colCompUsuario" text="Usuario" prefWidth="160"/>
+                                <TableColumn fx:id="colCompObra"    text="Obra"    prefWidth="200"/>
+                                <TableColumn fx:id="colCompTotal"   text="Total"   prefWidth="90"/>
+                                <TableColumn fx:id="colCompFecha"   text="Fecha"   prefWidth="100"/>
+                            </columns>
+                        </TableView>
+
+                        <Label text="Top Obras más vendidas:"
+                               style="-fx-text-fill:#aaa; -fx-font-size:12;"/>
+                        <ListView fx:id="listaTopObras" prefHeight="130"
+                                  style="-fx-background-color:#161625; -fx-border-color:#2a2a4a;
+                                         -fx-border-radius:6; -fx-background-radius:6;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- ═══ PANEL BASE DE DATOS ═══ -->
+                <VBox fx:id="panelBD" spacing="16" visible="false" managed="false"
+                      style="-fx-padding:20; -fx-background-color:#0f0f1a;">
+
+                    <Label text="Base de Datos"
+                           style="-fx-text-fill:#c9a84c; -fx-font-size:15; -fx-font-weight:bold;"/>
+
+                    <!-- Selector de BD -->
+                    <HBox spacing="16" alignment="CENTER_LEFT">
+                        <Label text="🗄  Seleccionar base de datos:"
+                               style="-fx-text-fill:#aaa; -fx-font-size:13;"/>
+                        <Button fx:id="btnMySQL" text="🐬  MySQL" onAction="#seleccionarMySQL"
+                                style="-fx-background-color:#c9a84c; -fx-text-fill:#111;
+                                       -fx-font-weight:bold; -fx-cursor:hand; -fx-padding:8 20;
+                                       -fx-border-radius:8; -fx-background-radius:8;"/>
+                        <Button fx:id="btnSQLite" text="🪨  SQLite" onAction="#seleccionarSQLite"
+                                style="-fx-background-color:#1e1e38; -fx-text-fill:#aaa;
+                                       -fx-cursor:hand; -fx-padding:8 20;
+                                       -fx-border-radius:8; -fx-background-radius:8;"/>
+                    </HBox>
+
+                    <!-- Dos columnas: libro seleccionado izq + detalle der -->
+                    <HBox spacing="20" VBox.vgrow="ALWAYS">
+
+                        <!-- ── Columna izquierda: lista de obras ── -->
+                        <VBox spacing="10" style="-fx-min-width:260; -fx-max-width:260;">
+                            <Label fx:id="lblBDNombre" text="MySQL"
+                                   style="-fx-text-fill:#c9a84c; -fx-font-size:13; -fx-font-weight:bold;"/>
+                            <Label text="Libro Seleccionado"
+                                   style="-fx-text-fill:#888; -fx-font-size:11;"/>
+
+                            <!-- Portada simulada -->
+                            <VBox alignment="CENTER" spacing="6"
+                                  style="-fx-background-color:#1a1a2e; -fx-padding:20;
+                                         -fx-border-color:#2a2a4a; -fx-border-radius:10;
+                                         -fx-background-radius:10; -fx-min-height:140;">
+                                <Label fx:id="lblBDPortadaIzq" text="📖"
+                                       style="-fx-font-size:48;"/>
+                                <Label fx:id="lblBDTituloIzq" text="–"
+                                       style="-fx-text-fill:white; -fx-font-size:12;
+                                              -fx-font-weight:bold; -fx-wrap-text:true;"
+                                       wrapText="true"/>
+                            </VBox>
+
+                            <!-- Campos MySQL -->
+                            <VBox fx:id="camposMySQL" spacing="8"
+                                  style="-fx-background-color:#1a1a2e; -fx-padding:14;
+                                         -fx-border-color:#2a2a4a; -fx-border-radius:10;
+                                         -fx-background-radius:10;">
+                                <Label text="Campos MySQL"
+                                       style="-fx-text-fill:#aaa; -fx-font-size:10;
+                                              -fx-font-weight:bold; letter-spacing:1px;"/>
+                                <HBox spacing="8" alignment="CENTER_LEFT">
+                                    <Label text="Mentor:"
+                                           style="-fx-text-fill:#888; -fx-font-size:11; -fx-min-width:55;"/>
+                                    <Label fx:id="lblMySQLMentor" text="–"
+                                           style="-fx-text-fill:white; -fx-font-size:11;"/>
+                                </HBox>
+                                <HBox spacing="8" alignment="CENTER_LEFT">
+                                    <Label text="Stock:"
+                                           style="-fx-text-fill:#888; -fx-font-size:11; -fx-min-width:55;"/>
+                                    <Label fx:id="lblMySQLStock" text="–"
+                                           style="-fx-text-fill:#4caf82; -fx-font-size:11; -fx-font-weight:bold;"/>
+                                </HBox>
+                                <HBox spacing="8" alignment="CENTER_LEFT">
+                                    <Label text="Valor:"
+                                           style="-fx-text-fill:#888; -fx-font-size:11; -fx-min-width:55;"/>
+                                    <Label fx:id="lblMySQLValor" text="–"
+                                           style="-fx-text-fill:#c9a84c; -fx-font-size:11; -fx-font-weight:bold;"/>
+                                </HBox>
+                            </VBox>
+
+                            <!-- Ícono BD + label -->
+                            <HBox spacing="10" alignment="CENTER"
+                                  style="-fx-background-color:#1a1a2e; -fx-padding:10;
+                                         -fx-border-color:#2a2a4a; -fx-border-radius:8;
+                                         -fx-background-radius:8;">
+                                <Label text="⏳" style="-fx-font-size:22;"/>
+                                <Label text="Bases de datos"
+                                       style="-fx-text-fill:#888; -fx-font-size:11;"/>
+                                <Label text="MySQL"
+                                       style="-fx-text-fill:#c9a84c; -fx-font-size:11; -fx-font-weight:bold;"/>
+                            </HBox>
+                        </VBox>
+
+                        <!-- ── Lista central de obras de la BD ── -->
+                        <VBox spacing="8" HBox.hgrow="ALWAYS">
+                            <Label text="Obras en la base de datos"
+                                   style="-fx-text-fill:#aaa; -fx-font-size:12;"/>
+                            <ListView fx:id="listaBDObras" VBox.vgrow="ALWAYS"
+                                      style="-fx-background-color:#161625; -fx-border-color:#2a2a4a;
+                                             -fx-border-radius:8; -fx-background-radius:8;"/>
+                        </VBox>
+
+                        <!-- ── Columna derecha: detalle SQLite ── -->
+                        <VBox spacing="10" style="-fx-min-width:240; -fx-max-width:240;">
+                            <Label fx:id="lblBDNombreDer" text="SQLite"
+                                   style="-fx-text-fill:#7b8cde; -fx-font-size:13; -fx-font-weight:bold;"/>
+                            <Label text="Libro Seleccionado"
+                                   style="-fx-text-fill:#888; -fx-font-size:11;"/>
+
+                            <VBox alignment="CENTER" spacing="6"
+                                  style="-fx-background-color:#1a1a2e; -fx-padding:20;
+                                         -fx-border-color:#2a2a4a; -fx-border-radius:10;
+                                         -fx-background-radius:10; -fx-min-height:140;">
+                                <Label fx:id="lblBDPortadaDer" text="📖"
+                                       style="-fx-font-size:48;"/>
+                                <Label fx:id="lblBDTituloDer" text="–"
+                                       style="-fx-text-fill:white; -fx-font-size:12;
+                                              -fx-font-weight:bold; -fx-wrap-text:true;"
+                                       wrapText="true"/>
+                            </VBox>
+
+                            <!-- Campos SQLite -->
+                            <VBox fx:id="camposSQLite" spacing="8"
+                                  style="-fx-background-color:#1a1a2e; -fx-padding:14;
+                                         -fx-border-color:#2a2a4a; -fx-border-radius:10;
+                                         -fx-background-radius:10;">
+                                <Label text="Campos SQLite"
+                                       style="-fx-text-fill:#aaa; -fx-font-size:10;
+                                              -fx-font-weight:bold;"/>
+                                <HBox spacing="8" alignment="CENTER_LEFT">
+                                    <Label text="Nombre:"
+                                           style="-fx-text-fill:#888; -fx-font-size:11; -fx-min-width:60;"/>
+                                    <Label fx:id="lblSQLiteNombre" text="–"
+                                           style="-fx-text-fill:white; -fx-font-size:11;"/>
+                                </HBox>
+                                <HBox spacing="8" alignment="CENTER_LEFT">
+                                    <Label text="Autor:"
+                                           style="-fx-text-fill:#888; -fx-font-size:11; -fx-min-width:60;"/>
+                                    <Label fx:id="lblSQLiteAutor" text="–"
+                                           style="-fx-text-fill:#7b8cde; -fx-font-size:11; -fx-font-weight:bold;"/>
+                                </HBox>
+                            </VBox>
+
+                            <!-- Ícono BD SQLite -->
+                            <HBox spacing="10" alignment="CENTER"
+                                  style="-fx-background-color:#1a1a2e; -fx-padding:10;
+                                         -fx-border-color:#2a2a4a; -fx-border-radius:8;
+                                         -fx-background-radius:8;">
+                                <Label text="⏳" style="-fx-font-size:22;"/>
+                                <Label text="Bases de datos"
+                                       style="-fx-text-fill:#888; -fx-font-size:11;"/>
+                                <Label text="SQLite"
+                                       style="-fx-text-fill:#7b8cde; -fx-font-size:11; -fx-font-weight:bold;"/>
+                            </HBox>
+                        </VBox>
+
+                    </HBox>
+                </VBox>
+
+            </StackPane>
+        </HBox>
+    </center>
+
+</BorderPane>

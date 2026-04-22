@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="app.controllers.UsuarioController"
+      prefWidth="860" prefHeight="540"
+      style="-fx-background-color: #f0f0f0;">
+
+    <!-- ══════════════ SIDEBAR IZQUIERDO ══════════════ -->
+    <VBox prefWidth="200" spacing="14"
+          style="-fx-background-color: #2c2c3e; -fx-padding: 24;">
+
+        <!-- Avatar -->
+        <StackPane alignment="CENTER" prefWidth="96" prefHeight="96"
+                   style="-fx-background-color: #4a4a6a; -fx-background-radius: 48;
+                          -fx-border-color: #7c7caa; -fx-border-radius: 48; -fx-border-width: 2;">
+            <Label text="U" style="-fx-font-size: 38px; -fx-font-weight: bold; -fx-text-fill: #aaaacc;"/>
+        </StackPane>
+
+        <!-- Nombre y correo -->
+        <VBox alignment="CENTER" spacing="2">
+            <Label fx:id="lblNombreSidebar" text="Nombre"
+                   style="-fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <Label fx:id="lblCorreoSidebar" text="correo@email.com"
+                   style="-fx-text-fill: #aaaacc; -fx-font-size: 11px;"/>
+        </VBox>
+
+        <Separator style="-fx-background-color: #4a4a6a;"/>
+
+        <!-- Botones de navegación -->
+        <Button fx:id="btnMain" text="Agregar Libros"
+                maxWidth="Infinity" onAction="#mostrarMain"
+                style="-fx-background-color: #5a5aaa; -fx-text-fill: white;
+                       -fx-font-size: 13px; -fx-padding: 8 12; -fx-cursor: hand;
+                       -fx-background-radius: 6;"/>
+
+        <Button fx:id="btnCompras" text="Comprar Libro"
+                maxWidth="Infinity" onAction="#mostrarCompras"
+                style="-fx-background-color: #3a3a5a; -fx-text-fill: white;
+                       -fx-font-size: 13px; -fx-padding: 8 12; -fx-cursor: hand;
+                       -fx-background-radius: 6;"/>
+
+        <Button fx:id="btnSettings" text="Ajustes"
+                maxWidth="Infinity" onAction="#mostrarSettings"
+                style="-fx-background-color: #3a3a5a; -fx-text-fill: white;
+                       -fx-font-size: 13px; -fx-padding: 8 12; -fx-cursor: hand;
+                       -fx-background-radius: 6;"/>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <Button text="Cerrar Sesión" maxWidth="Infinity"
+                onAction="#cerrarSesion"
+                style="-fx-background-color: #8b3a3a; -fx-text-fill: white;
+                       -fx-font-size: 12px; -fx-padding: 7 12; -fx-cursor: hand;
+                       -fx-background-radius: 6;"/>
+    </VBox>
+
+    <!-- ══════════════ ÁREA PRINCIPAL ══════════════ -->
+    <StackPane HBox.hgrow="ALWAYS" style="-fx-background-color: #f0f0f0; -fx-padding: 20;">
+
+        <!-- ── VISTA: MAIN (Agregar Libros) ── -->
+        <VBox fx:id="vistaMain" spacing="14" visible="true" managed="true">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Main"
+                       style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2c2c3e;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <Separator/>
+
+            <TableView fx:id="tablaLibros" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId"     text="ID"      prefWidth="40"/>
+                    <TableColumn fx:id="colTitulo" text="Nombre"  prefWidth="220"/>
+                    <TableColumn fx:id="colAutor"  text="Autor"   prefWidth="160"/>
+                    <TableColumn fx:id="colPrecio" text="Valor" prefWidth="90"/>
+                    <TableColumn fx:id="colStock"  text="Stock"   prefWidth="60"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label fx:id="lblSeleccionado" text="Selecciona una obra"
+                       style="-fx-text-fill: #555555; -fx-font-size: 13px;"
+                       HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblPrecioSeleccionado" text=""
+                       style="-fx-text-fill: #2c2c3e; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+                <Button text="Agregar" onAction="#agregarObra"
+                        style="-fx-background-color: #5a5aaa; -fx-text-fill: white;
+                               -fx-padding: 7 18; -fx-cursor: hand; -fx-background-radius: 5;"/>
+            </HBox>
+        </VBox>
+
+        <!-- ── VISTA: COMPRAS ── -->
+        <VBox fx:id="vistaCompras" spacing="14" visible="false" managed="false">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Compras"
+                       style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2c2c3e;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="←" onAction="#mostrarMain"
+                        style="-fx-background-color: transparent; -fx-font-size: 16px; -fx-cursor: hand;"/>
+            </HBox>
+            <Separator/>
+
+            <Label text="Libros en carrito:"
+                   style="-fx-font-size: 13px; -fx-text-fill: #555;"/>
+
+            <TableView fx:id="tablaCarrito" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCarritoTitulo" text="Nombre" prefWidth="260"/>
+                    <TableColumn fx:id="colCarritoPrecio" text="Valor" prefWidth="100"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Label text="Total:"
+                       style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Label fx:id="lblTotal" text="0"
+                       style="-fx-font-size: 14px; -fx-text-fill: #2c2c3e; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Pagar" onAction="#pagar"
+                        style="-fx-background-color: #3a7a3a; -fx-text-fill: white;
+                               -fx-padding: 8 24; -fx-cursor: hand; -fx-background-radius: 5;"/>
+            </HBox>
+        </VBox>
+
+        <!-- ── VISTA: SETTINGS ── -->
+        <VBox fx:id="vistaSettings" spacing="14" visible="false" managed="false">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Settings"
+                       style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2c2c3e;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="←" onAction="#mostrarMain"
+                        style="-fx-background-color: transparent; -fx-font-size: 16px; -fx-cursor: hand;"/>
+            </HBox>
+            <Separator/>
+
+            <HBox spacing="30" alignment="TOP_LEFT">
+
+                <!-- Columna izquierda: avatar + botón foto -->
+                <VBox spacing="12" alignment="CENTER" prefWidth="160">
+                    <StackPane alignment="CENTER" prefWidth="112" prefHeight="112"
+                               style="-fx-background-color: #4a4a6a; -fx-background-radius: 56;
+                                      -fx-border-color: #7c7caa; -fx-border-radius: 56; -fx-border-width: 2;">
+                        <Label text="U" style="-fx-font-size: 48px; -fx-font-weight: bold; -fx-text-fill: #aaaacc;"/>
+                    </StackPane>
+                    <Button text="[ Photo ]" onAction="#subirFoto"
+                            maxWidth="Infinity"
+                            style="-fx-background-color: #5a5aaa; -fx-text-fill: white;
+                                   -fx-padding: 7 14; -fx-cursor: hand; -fx-background-radius: 5;"/>
+                    <Label text="Para subir la foto"
+                           style="-fx-text-fill: #888; -fx-font-size: 11px;" wrapText="true"/>
+                </VBox>
+
+                <!-- Columna derecha: datos -->
+                <VBox spacing="10" HBox.hgrow="ALWAYS">
+                    <Label text="Datos"
+                           style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #2c2c3e;"/>
+
+                    <Label text="Nombre:"
+                           style="-fx-font-size: 12px; -fx-text-fill: #555;"/>
+                    <TextField fx:id="tfNombre" promptText="Nombre"
+                               style="-fx-font-size: 13px;"/>
+
+                    <Label text="Apellido:"
+                           style="-fx-font-size: 12px; -fx-text-fill: #555;"/>
+                    <TextField fx:id="tfApellido" promptText="Apellido"
+                               style="-fx-font-size: 13px;"/>
+
+                    <Label text="Correo:"
+                           style="-fx-font-size: 12px; -fx-text-fill: #555;"/>
+                    <TextField fx:id="tfCorreo" promptText="Correo"
+                               style="-fx-font-size: 13px;"/>
+
+                    <Button text="Guardar" onAction="#guardarDatos"
+                            style="-fx-background-color: #5a5aaa; -fx-text-fill: white;
+                                   -fx-padding: 8 22; -fx-cursor: hand; -fx-background-radius: 5;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+    </StackPane>
+</HBox>
